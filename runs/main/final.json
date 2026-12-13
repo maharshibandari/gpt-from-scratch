@@ -1,0 +1,23 @@
+{
+  "config": {
+    "vocab_size": 65,
+    "block_size": 64,
+    "n_layer": 3,
+    "n_head": 4,
+    "n_embd": 96
+  },
+  "seed": 1337,
+  "steps": 1500,
+  "batch_size": 16,
+  "tokens_seen": 1536000,
+  "params": 354401,
+  "wall_seconds": 462.1,
+  "random_baseline_loss": 4.174387269895637,
+  "initial_train_loss": 4.185088922442178,
+  "initial_val_loss": 4.183589180125714,
+  "final_train_loss": 1.7089847902349293,
+  "final_val_loss": 1.8459123110384332,
+  "vocab_size": 65,
+  "train_chars": 1003854,
+  "val_chars": 111540
+}
