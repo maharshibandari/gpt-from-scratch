@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpt-from-scratch"
+version = "1.0.0"
+description = "A GPT written out in plain Python and NumPy, with every gradient visible"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Maharshi Bandari"}]
+dependencies = ["numpy>=1.24"]
+keywords = ["gpt", "transformer", "numpy", "education", "from-scratch"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/maharshibandari/gpt-from-scratch"
+
+[tool.setuptools]
+packages = ["gpt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

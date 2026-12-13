@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Tests
+        run: python -m pytest -q
+      - name: Train for 20 steps (proves the training loop runs end to end)
+        run: |
+          python -m gpt.train --steps 20 --eval-interval 10 --sample-steps 10 \
+            --sample-tokens 40 --eval-batches 2 --out /tmp/smoke
+      - name: Plot the smoke run (proves the PNG writer runs)
+        run: python -m gpt.plot --metrics /tmp/smoke/metrics.json --out /tmp/smoke/curve.png
